@@ -1,16 +1,31 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import facade from "../util/handleHttpErrors";
 import Header from "../index/Header";
 import Footer from "../index/Footer";
 
-function LogIn({ login }) {
+function LogIn() {
   const init = { email: "", password: "" };
   const [loginCredentials, setLoginCredentials] = useState(init);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const performLogin = (event) => {
     event.preventDefault();
-    login(loginCredentials.email, loginCredentials.password);
+    facade
+      .login(loginCredentials.email, loginCredentials.password)
+      .then(() => {
+        navigate("/Dashboard");
+      })
+      .catch((err) => {
+        if (err.status === 401) {
+          setError("Forkert email eller adgangskode");
+        } else {
+          setError("Login fejlede, prøv igen");
+        }
+      });
   };
+
   const onChange = (event) => {
     setLoginCredentials({
       ...loginCredentials,
@@ -20,7 +35,7 @@ function LogIn({ login }) {
 
   return (
     <div className="authPage">
-      <Header/>
+      <Header />
       <div className="authForm">
         <h1>ForeDoomWatch</h1>
         <p>Asset- & sårbarhedsstyring</p>
@@ -48,12 +63,13 @@ function LogIn({ login }) {
             <br />
 
             <button type="submit">Log ind</button>
+            <p>{error}</p>
           </form>
         </section>
 
         <Link to="/register">Ny bruger? Opret en konto</Link>
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 }
