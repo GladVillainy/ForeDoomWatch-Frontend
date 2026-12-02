@@ -4,13 +4,14 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
 //Route guard
-import { GuestOnly, UserOnly } from "./components/util/RouteGuard";
+import { GuestOnly, UserOnly } from "./util/RouteGuard";
 
 //routes
 import App from "./App";
-import FrontPage from "./components/index/FrontPage";
-import Register from "./components/authentication/Register";
-import LogIn from "./components/authentication/LogIn";
+import FrontPage from "./pages/Index";
+import Register from "./pages/authentication/Register";
+import LogIn from "./pages/authentication/LogIn";
+import Dashboard from "./pages/dashboard/Dashboard";
 
 const router = createBrowserRouter([
   { path: "/", element: <FrontPage /> },
@@ -30,6 +31,14 @@ const router = createBrowserRouter([
       </GuestOnly>
     ),
   },
+  {
+    path: "/Dashboard",
+    element: (
+      <UserOnly>
+        <Dashboard />
+      </UserOnly>
+    )
+  }
 ]);
 
 createRoot(document.getElementById("root")).render(
