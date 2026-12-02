@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import facade from "./components/util/handleHttpErrors";
+import facade from "./handleHttpErrors";
 
 /**
  * Route guard: Handles and restricts unwanted trafik to a route
@@ -7,9 +7,9 @@ import facade from "./components/util/handleHttpErrors";
  * @returns the child if a user is not logged in, else redirect to dashboard
  */
 
-export function guestOnly({ children }) {
+export function GuestOnly({ children }) {
   if (facade.loggedIn()) {
-    return <Navigate to="/dashboard" />;
+    return <Navigate to="/Dashboard" />;
   }
   return children;
 }
@@ -20,9 +20,9 @@ export function guestOnly({ children }) {
  * @returns Redirect the guest to the frontpage if not logged in
  */
 
-export function userOnly({ children }) {
+export function UserOnly({ children }) {
   if (!facade.loggedIn()) {
-    return <Navigate to="/frontpage" />;
+    return <Navigate to="/FrontPage" />;
   }
   return children;
 }
