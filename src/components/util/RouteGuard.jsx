@@ -22,7 +22,7 @@ export function GuestOnly({ children }) {
 
 export function UserOnly({ children }) {
   if (!facade.loggedIn()) {
-    return <Navigate to="/FrontPage" />;
+    return <Navigate to="/" />;
   }
   return children;
 }
