@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import Header from "../index/Header";
+import Footer from "../index/Header";
 
 function Register({ register }) {
   const init = { username: "", email: "", password: "", gentagPassword: "" };
@@ -26,7 +28,9 @@ function Register({ register }) {
   };
 
   return (
-    <div className="authWrapper">
+    <div className="authPage">
+         <Header/>
+      <div className="authForm">
       <h1>ForeDoomWatch</h1>
       <p>Asset- & sårbarhedsstyring</p>
 
@@ -78,6 +82,8 @@ function Register({ register }) {
       </section>
 
       <Link to="/login">Har du allerede en bruger? Log ind</Link>
+    </div>
+    <Footer/>
     </div>
   );
 }
