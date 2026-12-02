@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import Header from "../index/Header";
-import Footer from "../index/Header";
-import facade from "../util/handleHttpErrors";
+import facade from "../../util/handleHttpErrors";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 
 function Register() {
   const init = { username: "", email: "", password: "", gentagPassword: "" };

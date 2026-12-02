@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import facade from "../util/handleHttpErrors";
-import Header from "../index/Header";
-import Footer from "../index/Footer";
+import facade from "../../util/handleHttpErrors";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 
 function LogIn() {
   const init = { email: "", password: "" };

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './App.css'
-import facade from './components/util/handleHttpErrors'
+import facade from './util/handleHttpErrors'
 import { Navigate } from 'react-router';
 
 function App() {
