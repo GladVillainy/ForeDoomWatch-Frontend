@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import facade  from "../util/handleHttpErrors";
+import facade  from "../../util/apiFacade";
 function Avatar() {
   const [status, setStatus] = useState(false);
   const navigate = useNavigate();

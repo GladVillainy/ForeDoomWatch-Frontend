@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import facade from "./handleHttpErrors";
+import facade from "./apiFacade";
 
 /**
  * Route guard: Handles and restricts unwanted trafik to a route

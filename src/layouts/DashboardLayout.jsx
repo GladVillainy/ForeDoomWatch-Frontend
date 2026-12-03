@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import Sidebar from "../components/sidebar";
+import Sidebar from "../components/nav/Sidebar"
 
 function DashboardLayout(){
     return (
