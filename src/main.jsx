@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import {  StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
@@ -7,11 +7,16 @@ import { RouterProvider } from "react-router/dom";
 import { GuestOnly, UserOnly } from "./util/RouteGuard";
 
 //routes
-import App from "./App";
 import FrontPage from "./pages/Index";
 import Register from "./pages/authentication/Register";
 import LogIn from "./pages/authentication/LogIn";
+import Profil from "./pages/Profil";
+
+import DashboardLayout from "./layouts/DashboardLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
+import ServerDetail from "./pages/dashboard/ServerDetail"
+import VulnerabilityDetail from "./pages/dashboard/VulnerabilityDetail"
+
 
 const router = createBrowserRouter([
   { path: "/", element: <FrontPage /> },
@@ -32,13 +37,21 @@ const router = createBrowserRouter([
     ),
   },
   {
-    path: "/Dashboard",
+    path: "/profil",
     element: (
       <UserOnly>
-        <Dashboard />
+        <Profil/>
       </UserOnly>
     )
-  }
+  },
+  {
+  element: <UserOnly><DashboardLayout /></UserOnly>,
+  children: [
+    { path: "/dashboard", element: <Dashboard /> },
+    { path: "/dashboard/servers/:id", element: <ServerDetail /> },
+    { path: "/dashboard/vulnerabilities/:id", element: <VulnerabilityDetail /> },
+  ],
+},
 ]);
 
 createRoot(document.getElementById("root")).render(
