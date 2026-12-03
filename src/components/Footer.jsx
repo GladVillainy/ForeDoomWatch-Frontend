@@ -1,3 +1,8 @@
+
+/**
+ * Basic funtion for the footer, used tagging and includes general information
+ * @returns JSX, project name, semester, education and school
+ */
 function Footer() {
   return (
     <footer>

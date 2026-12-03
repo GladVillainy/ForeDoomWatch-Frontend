@@ -1,4 +1,9 @@
 import { Link } from "react-router";
+
+/**
+ * A simple function used for headers
+ * @returns a logo and project name, both are clickle and links to index.
+ */
 function Header() {
   return (
     <header>
