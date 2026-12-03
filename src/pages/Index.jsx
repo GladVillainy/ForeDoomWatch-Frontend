@@ -6,9 +6,8 @@ function FrontPage() {
   return (
     <div className="frontpageWrapper">
       <nav>
-        <img src="/logo.png" alt="" />
         <Header/>
-
+        
         <Link to="/login" className="auth">
           Login
         </Link>
