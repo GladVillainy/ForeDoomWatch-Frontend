@@ -1,6 +1,5 @@
 import Badge from "./Badge";
-import FormatLabel from "../util/FormatLabel";
-import FormatDate from "../util/FormatDate";
+import {formatLabel, formatDate} from "../util/format";
 
 function FindingTable({ findings }) {
   return (
@@ -19,15 +18,15 @@ function FindingTable({ findings }) {
         {findings.map((finding) => (
           <tr key={finding.findingId}>
             <td>
-              <Badge label={FormatLabel(finding.severity)} />
+              <Badge label={formatLabel(finding.severity)} />
             </td>
             <td>{finding.softwareName}</td>
             <td>{finding.cveId}</td>
             <td>{finding.cvssScore}</td>
             <td>
-              <Badge label={FormatLabel(finding.status)} />
+              <Badge label={formatLabel(finding.status)} />
             </td>
-            <td>{FormatDate(finding.detectedAt)}</td>
+            <td>{formatDate(finding.detectedAt)}</td>
           </tr>
         ))}
       </tbody>
