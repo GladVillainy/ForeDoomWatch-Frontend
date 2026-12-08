@@ -1,14 +1,10 @@
-import {formatLabel} from "../../util/format";
 function StatusButton({ onSelect }) {
-  const options = ["ALLE", "OPEN", "IN_PROGRESS", "RESOLVED"];
-
   return (
     <div>
-      {options.map((option) => (
-        <button key={option} onClick={() => onSelect(option)}>
-          {formatLabel(option)}
-        </button>
-      ))}
+      <button onClick={() => onSelect("ALLE")}>Alle</button>
+      <button onClick={() => onSelect("OPEN")}>Open</button>
+      <button onClick={() => onSelect("IN_PROGRESS")}>In Progress</button>
+      <button onClick={() => onSelect("RESOLVED")}>Resolved</button>
     </div>
   );
 }

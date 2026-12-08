@@ -1,17 +1,18 @@
 import Badge from "./ui/Badge";
-import {formatLabel, formatDate} from "../util/format";
+import { formatLabel, formatDate } from "../util/format";
+import { Link } from "react-router";
 
-function FindingTable({ findings }) {
+function FindingTable({ findings, onSort }) {
   return (
     <table>
       <thead>
         <tr>
           <th>SEVERITY</th>
-          <th>SOFTWARE</th>
+          <th onClick={() => onSort("softwareName")}>SOFTWARE</th>
           <th>CVE</th>
-          <th>CVSS</th>
+          <th onClick={() => onSort("cvssScore")}>CVSS</th>
           <th>STATUS</th>
-          <th>FUNDET</th>
+          <th onClick={() => onSort("detectedAt")}>FUNDET</th>
         </tr>
       </thead>
       <tbody>
@@ -20,6 +21,9 @@ function FindingTable({ findings }) {
             <td>
               <Badge label={formatLabel(finding.severity)} />
             </td>
+            <Link to={"/dashboard/servers/" + finding.hostId}>
+              {finding.hostName}
+            </Link>
             <td>{finding.softwareName}</td>
             <td>{finding.cveId}</td>
             <td>{finding.cvssScore}</td>
