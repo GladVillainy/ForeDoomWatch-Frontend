@@ -8,6 +8,7 @@ function FindingTable({ findings, onSort }) {
       <thead>
         <tr>
           <th>SEVERITY</th>
+          <th>SERVER NAME</th>
           <th onClick={() => onSort("softwareName")}>SOFTWARE</th>
           <th>CVE</th>
           <th onClick={() => onSort("cvssScore")}>CVSS</th>
@@ -21,11 +22,21 @@ function FindingTable({ findings, onSort }) {
             <td>
               <Badge label={formatLabel(finding.severity)} />
             </td>
+            <td>
             <Link to={"/dashboard/servers/" + finding.hostId}>
               {finding.hostName}
             </Link>
-            <td>{finding.softwareName}</td>
-            <td>{finding.cveId}</td>
+            </td>
+            <td>
+            <Link to={"/dashboard/software/" + finding.softwareId}>
+              {finding.softwareName}
+            </Link>
+            </td>
+             <td>
+            <Link to={"/dashboard/vulnerabilities/" + finding.cveId}>
+              {finding.cveId}
+            </Link>
+            </td>
             <td>{finding.cvssScore}</td>
             <td>
               <Badge label={formatLabel(finding.status)} />

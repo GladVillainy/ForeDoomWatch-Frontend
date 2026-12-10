@@ -16,6 +16,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
 import ServerDetail from "./pages/dashboard/ServerDetail"
 import VulnerabilityDetail from "./pages/dashboard/VulnerabilityDetail"
+import Software from "./pages/dashboard/Software"
 
 
 const router = createBrowserRouter([
@@ -50,6 +51,7 @@ const router = createBrowserRouter([
     { path: "/dashboard", element: <Dashboard /> },
     { path: "/dashboard/servers/:id", element: <ServerDetail /> },
     { path: "/dashboard/vulnerabilities/:id", element: <VulnerabilityDetail /> },
+    { path: "/dashboard/software/:id", element: <Software/>}
   ],
 },
 ]);
