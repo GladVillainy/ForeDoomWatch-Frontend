@@ -23,7 +23,7 @@ const register = (username, email, password) => {
   const registerURL = `${BASE_URL}${REGISTER_ENDPOINT}`;
 
   return fetch(registerURL, options)
-    .then(handleHttpErrors)
+    .then((response) => handleHttpErrors(response))
     .then((data) => {
       setToken(data.token);
       setUsername(data.username);
@@ -49,7 +49,15 @@ const fetchData = (endpoint) => {
   const options = makeOptions("GET", true);
   const url = `${BASE_URL}${endpoint}`;
 
-  return fetch(url, options).then(handleHttpErrors);
+  return fetch(url, options)
+  .then((response) => handleHttpErrors(response));
+};
+
+const sendData = (method, endpoint, body) => {
+  const options = makeOptions(method, true, body);
+  fetch(BASE_URL + endpoint, options).then((response) =>
+    handleHttpErrors(response),
+  );
 };
 
 const makeOptions = (method, addToken, body) => {
@@ -108,6 +116,7 @@ const facade = {
   fetchData,
   getUsername,
   setUsername,
+  sendData,
 };
 
 export default facade;
