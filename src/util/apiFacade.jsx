@@ -55,7 +55,7 @@ const fetchData = (endpoint) => {
 
 const sendData = (method, endpoint, body) => {
   const options = makeOptions(method, true, body);
-  fetch(BASE_URL + endpoint, options).then((response) =>
+  return fetch(BASE_URL + endpoint, options).then((response) =>
     handleHttpErrors(response),
   );
 };
