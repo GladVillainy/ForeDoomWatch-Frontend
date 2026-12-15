@@ -47,7 +47,7 @@ function FindingTable({
             )}
 
             <td>
-              <Link to={"/dashboard/vulnerabilities/" + finding.cveId}>
+              <Link to={"/dashboard/vulnerabilities/" + finding.cveId + "?findingId=" + finding.findingId + "&status=" + finding.status}>
                 {finding.cveId}
               </Link>
             </td>
