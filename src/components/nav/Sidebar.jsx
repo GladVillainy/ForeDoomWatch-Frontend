@@ -1,28 +1,32 @@
 import { Link } from "react-router";
 import Avatar from "./Avatar";
+import { useEffect, useState } from "react";
+import facade from "../../util/apiFacade";
 
 function Sidebar() {
-  const machines = [
-    { id: 1, name: "web-prod-01" },
-    { id: 2, name: "db-prod-01" },
-    { id: 3, name: "ci-runner-01" },
-    { id: 4, name: "backup-01" },
-  ];
+const [server, setServer] = useState([]);
+const [error, setError] = useState("");
 
-  return (
+  useEffect(() => {
+    facade.fetchData("hosts")
+    .then((data) => setServer(data))
+    .catch((err) => setError(err.message))
+  },[]);
+
+   return (
     <aside>
       <div>
         <Avatar />
       </div>
-
+      <p>{error}</p>
       <nav>
         <Link to="/dashboard">Findings</Link>
         <h2>Maskiner</h2>
         <ul>
-          {machines.map((machine) => (
+          {server.map((machine) => (
             <li key={machine.id}>
-              <Link to={"/dashboard/machines/" + machine.id}>
-                {machine.name}
+              <Link to={"/dashboard/servers/" + machine.id}>
+                {machine.hostname}
               </Link>
             </li>
           ))}
@@ -31,5 +35,4 @@ function Sidebar() {
     </aside>
   );
 }
-
 export default Sidebar;
