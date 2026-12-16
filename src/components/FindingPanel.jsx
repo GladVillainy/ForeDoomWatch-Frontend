@@ -4,7 +4,7 @@ import FindingTable from "./FindingTable";
 import StatusButton from "./ui/StatusButton";
 
 // hostId og softwareId er valgfri: er de med, filtrerer panelet på dem
-function FindingsPanel({ hostId, softwareId }) {
+function FindingsPanel({ hostId, softwareId, refresh }) {
   const [status, setStatus] = useState("ALLE");
   const [findings, setFindings] = useState([]);
   const [error, setError] = useState("");
@@ -47,7 +47,7 @@ function FindingsPanel({ hostId, softwareId }) {
       .fetchData(endpoint)
       .then((data) => setFindings(data))
       .catch((err) => setError(err.message));
-  }, [status, sort, ascending, hostId, softwareId]);
+  }, [status, sort, ascending, hostId, softwareId, refresh]);
 
   return (
     <div>
