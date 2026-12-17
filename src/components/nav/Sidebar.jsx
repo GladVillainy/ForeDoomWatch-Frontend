@@ -37,14 +37,16 @@ function Sidebar() {
   }
 
   function handleEdit(values) {
-    facade
-      .sendData("PUT", "hosts/" + editingId, values)
-      .then((data) =>
-        servers.map((server) => (server.id === data.id ? data : server)),
-      ) //replace old with new
-      .then(setEditingId(null)) //reset
-      .catch((err) => setError(err.message));
-  }
+  facade
+    .sendData("PUT", "hosts/" + editingId, values)
+    .then((data) => {
+      // replace old with new
+      setServer(servers.map((server) => (server.id === data.id ? data : server)));
+      // luk formularen
+      setEditingId(null);
+    })
+    .catch((err) => setError(err.message));
+}
 
   return (
     <aside>
