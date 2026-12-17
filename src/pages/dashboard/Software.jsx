@@ -9,8 +9,9 @@ function Software() {
   const [software, setSoftware] = useState(null);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
-  const navigate = useNavigate();
+  const [showEdit, setShowEdit] = useState(false);
 
+  const navigate = useNavigate();
 
   useEffect(() => {
     facade
@@ -19,39 +20,39 @@ function Software() {
       .catch((err) => setError(err.message));
   }, [id]);
 
-  function handleDelete(softwareId){
-    if(!window.confirm("Fjern software?")) return;
-    facade.sendData("DELETE", "software/" + softwareId)
-    .then(navigate("/dashboard"))
-    .catch((err) => setError(err.message))
+  function handleDelete(softwareId) {
+    if (!window.confirm("Fjern software?")) return;
+    facade
+      .sendData("DELETE", "software/" + softwareId)
+      .then(navigate("/dashboard"))
+      .catch((err) => setError(err.message));
   }
 
-
-
-
-  
   function handleEdit(values) {
-  facade
-    .sendData("PUT", "software/" + id, values)
-    .then((data) => {
-      setSoftware(data);
-      return facade.sendData("POST", "software/" + id + "/scan");
-    })
-    .then(() => setRefresh(refresh + 1))
-    .catch((err) => setError(err.message));
-}
+    facade
+      .sendData("PUT", "software/" + id, values)
+      .then((data) => {
+        setSoftware(data);
+        return facade.sendData("POST", "software/" + id + "/scan");
+      })
+      .then(() => setRefresh(refresh + 1))
+      .catch((err) => setError(err.message));
+  }
 
   return (
     <div>
       {error && <p>{error}</p>}
       {software && (
         <div>
-          <SoftwareFormEdit
-            initialValues={software}
-            onSubmit={handleEdit}
-            submitText="Save"
-          />
-          <button onClick={() => handleDelete(id)}>Fjern Software</button>
+          <button onClick={() => setShowEdit(!showEdit)}>✎</button>
+          {showEdit && (
+            <SoftwareFormEdit
+              initialValues={software}
+              onSubmit={handleEdit}
+              submitText="Save"
+            />
+          )}
+          <button onClick={() => handleDelete(id)}>-</button>
           <h1>{software.softwareName}</h1>
           <p>{software.version}</p>
           <p>{software.vendor}</p>
