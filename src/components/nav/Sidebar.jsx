@@ -23,7 +23,7 @@ function Sidebar() {
     facade
       .sendData("POST", "hosts", values)
       .then((data) => setServer([...servers, data])) //adds server last
-      .then(setShowCreate(false)) //closes create
+      .then(() => setShowCreate(false)) //closes create
       .catch((err) => setError(err.message));
   }
 
@@ -32,7 +32,7 @@ function Sidebar() {
     facade
       .sendData("DELETE", "hosts/" + hostId)
       .then(() => setServer(servers.filter((server) => server.id !== hostId)))
-      .then(navigate("/dashboard"))
+      .then(() => navigate("/dashboard"))
       .catch((err) => setError(err.message));
   }
 
@@ -57,7 +57,9 @@ function Sidebar() {
       <nav>
         <Link to="/dashboard">Findings</Link>
         <h2>Servers</h2>
-        <button onClick={() => setShowCreate(!showCreate)}>+</button>
+        <button onClick={() => setShowCreate(!showCreate)}>
+          <img src="/plus.svg" alt="+"/>
+        </button>
         {showCreate && <HostCreateForm onSubmit={handleCreate} />}
         <ul>
           {servers.map((server) => (
@@ -65,13 +67,13 @@ function Sidebar() {
               <Link to={"/dashboard/servers/" + server.id}>
                 {server.hostname}
               </Link>
-              <button onClick={() => handleDelete(server.id)}>-</button>
+              <button onClick={() => handleDelete(server.id)}>
+                <img src="/minus.svg" alt="-"/>
+              </button>
               <button
                 onClick={() =>
-                  setEditingId(editingId === server.id ? null : server.id)
-                }
-              >
-                ✎
+                  setEditingId(editingId === server.id ? null : server.id)}>
+                <img src="/square-pen.svg" alt="✎"/>
               </button>
               {editingId === server.id && (
                 <HostFormEdit

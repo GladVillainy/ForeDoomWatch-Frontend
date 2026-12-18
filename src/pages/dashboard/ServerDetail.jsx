@@ -10,6 +10,7 @@ function ServerDetail() {
   const [host, setHost] = useState(null);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
+  const [showCreate, setShowCreate] = useState(false)
 
   useEffect(() => {
     facade
@@ -18,10 +19,14 @@ function ServerDetail() {
       .catch((err) => setError(err.message));
   }, [id]);
 
+
   function handleCreate(values) {
     facade
       .sendData("POST", "hosts/" + id + "/software", values)
-      .then(() => setRefresh(refresh + 1))
+      .then(() => {
+        setRefresh(refresh + 1);
+        setShowCreate(false);
+      })   
       .catch((err) => setError(err.message));
   }
 
@@ -32,8 +37,13 @@ function ServerDetail() {
         <div>
           <h1>{host.hostname}</h1>
           <p>{host.hostDescription}</p>
+
           <SoftwareList key={refresh} hostId={id} />
-          <SoftwareCreateForm onSubmit={handleCreate} />
+          <button onClick={() => setShowCreate(!showCreate)}>
+            <img src="/plus.svg" alt="+"/>
+          </button>
+          {showCreate && <SoftwareCreateForm onSubmit={handleCreate} />}
+          
           <FindingsPanel refresh={refresh} hostId={id} />
         </div>
       )}

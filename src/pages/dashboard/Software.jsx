@@ -24,7 +24,7 @@ function Software() {
     if (!window.confirm("Fjern software?")) return;
     facade
       .sendData("DELETE", "software/" + softwareId)
-      .then(navigate("/dashboard"))
+      .then(() => navigate("/dashboard"))
       .catch((err) => setError(err.message));
   }
 
@@ -33,6 +33,7 @@ function Software() {
       .sendData("PUT", "software/" + id, values)
       .then((data) => {
         setSoftware(data);
+        setShowEdit(false)
         return facade.sendData("POST", "software/" + id + "/scan");
       })
       .then(() => setRefresh(refresh + 1))
@@ -44,7 +45,9 @@ function Software() {
       {error && <p>{error}</p>}
       {software && (
         <div>
-          <button onClick={() => setShowEdit(!showEdit)}>✎</button>
+          <button onClick={() => setShowEdit(!showEdit)}>
+            <img src="/square-pen.svg" alt="✎"/>
+          </button>
           {showEdit && (
             <SoftwareFormEdit
               initialValues={software}
@@ -52,7 +55,9 @@ function Software() {
               submitText="Save"
             />
           )}
-          <button onClick={() => handleDelete(id)}>-</button>
+          <button onClick={() => handleDelete(id)}>
+            <png src="/minus.svg" alt="-"/>
+          </button>
           <h1>{software.softwareName}</h1>
           <p>{software.version}</p>
           <p>{software.vendor}</p>

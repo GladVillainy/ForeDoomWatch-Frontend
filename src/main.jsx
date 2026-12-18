@@ -1,4 +1,4 @@
-import {  StrictMode } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
@@ -11,49 +11,62 @@ import FrontPage from "./pages/Index";
 import Register from "./pages/authentication/Register";
 import LogIn from "./pages/authentication/LogIn";
 import Profil from "./pages/Profil";
+import ErrorPage from "./pages/ErrorPage";
 
 import DashboardLayout from "./layouts/DashboardLayout";
 import Dashboard from "./pages/dashboard/Dashboard";
-import ServerDetail from "./pages/dashboard/ServerDetail"
-import VulnerabilityDetail from "./pages/dashboard/VulnerabilityDetail"
-import Software from "./pages/dashboard/Software"
-
+import ServerDetail from "./pages/dashboard/ServerDetail";
+import VulnerabilityDetail from "./pages/dashboard/VulnerabilityDetail";
+import Software from "./pages/dashboard/Software";
 
 const router = createBrowserRouter([
-  { path: "/", element: <FrontPage /> },
   {
-    path: "/login",
-    element: (
-      <GuestOnly>
-        <LogIn />
-      </GuestOnly>
-    ),
+    // parent error page, fanger alle børn
+    errorElement: <ErrorPage />,
+    children: [
+      { path: "/", element: <FrontPage /> },
+      {
+        path: "/login",
+        element: (
+          <GuestOnly>
+            <LogIn />
+          </GuestOnly>
+        ),
+      },
+      {
+        path: "/register",
+        element: (
+          <GuestOnly>
+            <Register />
+          </GuestOnly>
+        ),
+      },
+      {
+        path: "/profil",
+        element: (
+          <UserOnly>
+            <Profil />
+          </UserOnly>
+        ),
+      },
+      {
+        element: (
+          <UserOnly>
+            <DashboardLayout />
+          </UserOnly>
+        ),
+        children: [
+          { path: "/dashboard", element: <Dashboard /> },
+          { path: "/dashboard/servers/:id", element: <ServerDetail /> },
+          {
+            path: "/dashboard/vulnerabilities/:id",
+            element: <VulnerabilityDetail />,
+          },
+          { path: "/dashboard/software/:id", element: <Software /> },
+        ],
+      },
+    ],
   },
-  {
-    path: "/register",
-    element: (
-      <GuestOnly>
-        <Register />
-      </GuestOnly>
-    ),
-  },
-  {
-    path: "/profil",
-    element: (
-      <UserOnly>
-        <Profil/>
-      </UserOnly>
-    )
-  },
-  {
-  element: <UserOnly><DashboardLayout /></UserOnly>,
-  children: [
-    { path: "/dashboard", element: <Dashboard /> },
-    { path: "/dashboard/servers/:id", element: <ServerDetail /> },
-    { path: "/dashboard/vulnerabilities/:id", element: <VulnerabilityDetail /> },
-    { path: "/dashboard/software/:id", element: <Software/>}
-  ],
-},
 ]);
 
 createRoot(document.getElementById("root")).render(

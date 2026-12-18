@@ -6,12 +6,21 @@ const USERNAME = "username";
 
 function handleHttpErrors(response) {
   if (!response.ok) {
-    return Promise.reject({
-      status: response.status,
-      fullError: response.json(),
-    });
+    return response
+      .json()
+      .then((body) =>
+        Promise.reject({ status: response.status, message: body.msg }),
+      );
   }
   return response.json();
+}
+
+function handleAuthError(err) {
+  if (err.status === 401) {
+    logout();
+    window.location.href = "/login";
+  }
+  return Promise.reject(err);
 }
 
 const register = (username, email, password) => {
@@ -50,14 +59,15 @@ const fetchData = (endpoint) => {
   const url = `${BASE_URL}${endpoint}`;
 
   return fetch(url, options)
-  .then((response) => handleHttpErrors(response));
+  .then((response) => handleHttpErrors(response))
+  .catch(handleAuthError);
 };
 
 const sendData = (method, endpoint, body) => {
   const options = makeOptions(method, true, body);
   return fetch(BASE_URL + endpoint, options).then((response) =>
-    handleHttpErrors(response),
-  );
+    handleHttpErrors(response))
+  .catch(handleAuthError);
 };
 
 const makeOptions = (method, addToken, body) => {
