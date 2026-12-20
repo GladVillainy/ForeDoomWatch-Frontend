@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router";
 import facade from "../../util/apiFacade";
 import Header from "../../components/nav/Header";
 import Footer from "../../components/nav/Footer";
+import styles from "./Auth.module.css";
+import ui from "../../stylesheet/UI.module.css";
 
 function LogIn() {
   const init = { email: "", password: "" };
@@ -34,40 +36,54 @@ function LogIn() {
   };
 
   return (
-    <div className="authPage">
-      <Header />
-      <div className="authForm">
-        <h1>ForeDoomWatch</h1>
-        <p>Asset- & sårbarhedsstyring</p>
+    <div className={styles.page}>
+      <img src="/shield.png" alt="" className={styles.shield} />
 
-        <section>
-          <form onSubmit={performLogin}>
-            <label htmlFor="email">Email</label>
+      <div className={styles.top}>
+           <Header />
+      </div>
+
+      <div className={styles.center}>
+        <div className={styles.card}>
+        <h1 className={styles.title}>ForeDoomWatch</h1>
+        <p className={styles.subtitle}>Asset- & sårbarhedsstyring</p>
+
+        
+          <form onSubmit={performLogin} className={styles.form}>
+            <label htmlFor="email" className={styles.label}>Email</label>
             <br />
             <input
               type="email"
               id="email"
+              placeholder="DinMail@mail.dk"
               onChange={onChange}
+              className={styles.input}
               value={loginCredentials.email}
             />
             <br />
 
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password" className={styles.label}>Password</label>
             <br />
             <input
               type="password"
               id="password"
+              placeholder="*****"
+              className={styles.input}
               onChange={onChange}
               value={loginCredentials.password}
             />
             <br />
 
-            <button type="submit">Log ind</button>
-            <p>{error}</p>
-          </form>
-        </section>
+            <button type="submit"
+             className={`${ui.btnBase} ${ui.btnAmber}`}>
+            Log ind</button>
 
-        <Link to="/register">Ny bruger? Opret en konto</Link>
+            <p className={ui.error}>{error}</p>
+          </form>
+       
+
+        <Link to="/register" className={ui.link}>Ny bruger? Opret en konto</Link>
+        </div>
       </div>
       <Footer />
     </div>

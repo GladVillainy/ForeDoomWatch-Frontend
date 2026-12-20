@@ -1,0 +1,84 @@
+
+.page {
+  background-color: var(--navy);
+  color: var(--nav-text-active);
+  min-height: 100vh;
+  padding: 0 80px;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+}
+/*Skal kigges på*/
+.top {
+  padding: 32px 0;
+}
+
+.shield {
+  composes: shield from "../../stylesheet/UI.module.css";
+}
+
+
+.center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.card {
+  composes: boxShape from "../../stylesheet/UI.module.css";
+  background-color: var(--card);
+  color: var(--text-body);
+  width: 400px;
+  padding: 36px;
+  box-shadow: 0 20px 40px #00000040;
+}
+
+.title {
+  color: var(--text-h);
+  font-size: 20px;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 6px 0 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;  
+}
+
+.label {
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  margin-bottom: 18px;
+} .input::placeholder {
+  color: var(--text-faint);
+} .input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.error {
+    composes: error from "../../stylesheet/UI.module.css";
+
+}
+
+.link {
+composes: link from "../../stylesheet/UI.module.css";
+}

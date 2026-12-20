@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router";
 import facade from "../../util/apiFacade";
 import Header from "../../components/nav/Header";
 import Footer from "../../components/nav/Footer";
+import styles from "./Auth.module.css";
+import ui from "../../stylesheet/UI.module.css";
 
 function Register() {
-  const init = { username: "", email: "", password: "", gentagPassword: "" };
+  const init = { username: "", email: "", password: "" };
   const [registrationCredentials, setRegistrationCredentials] = useState(init);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -40,17 +42,24 @@ function Register() {
   };
 
   return (
-    <div className="authPage">
-      <Header />
-      <div className="authForm">
-        <h1>ForeDoomWatch</h1>
-        <p>Asset- & sårbarhedsstyring</p>
+    <div className={styles.page}>
+      <img src="/shield.png" alt="" className={ui.shield} />
+      <div className={styles.top}>
+        <Header />
+      </div>
 
-        <section>
-          <form onSubmit={performRegister}>
-            <label htmlFor="username">Username</label>
+      <div className={styles.center}>
+        <div className={styles.card}>
+          <h1 className={styles.title}>ForeDoomWatch</h1>
+          <p className={styles.subtitle}>Asset- & sårbarhedsstyring</p>
+
+          <form onSubmit={performRegister} className={styles.form}>
+            <label htmlFor="username" className={styles.label}>
+              Username
+            </label>
             <br />
             <input
+              className={styles.input}
               type="text"
               id="username"
               onChange={onChange}
@@ -58,42 +67,45 @@ function Register() {
             />
             <br />
 
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email" className={styles.label}>
+              Email
+            </label>
             <br />
             <input
+              className={styles.input}
               type="email"
               id="email"
+              placeholder="DinMail@mail.dk"
               onChange={onChange}
               value={registrationCredentials.email}
             />
             <br />
 
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password" className={styles.label}>
+              Password
+            </label>
             <br />
             <input
+              className={styles.input}
               type="password"
+              placeholder="*****"
               id="password"
               onChange={onChange}
               value={registrationCredentials.password}
             />
-            <br />
 
-            <label htmlFor="gentagPassword">Gentag password</label>
-            <br />
-            <input
-              type="password"
-              id="gentagPassword"
-              onChange={onChange}
-              value={registrationCredentials.gentagPassword}
-            />
-            <br />
+            <button
+              type="submit"
+              className={`${ui.btnBase} ${ui.btnAmber} ${styles.submit}`}
+            >
+              Opret konto
+            </button>
 
-            <button type="submit">Opret konto</button>
-            <p>{error}</p>
+            <p className={styles.error}>{error}</p>
           </form>
-        </section>
 
-        <Link to="/login">Har du allerede en bruger? Log ind</Link>
+          <Link to="/login" className={styles.link}>Har du allerede en bruger? Log ind</Link>
+        </div>
       </div>
       <Footer />
     </div>
