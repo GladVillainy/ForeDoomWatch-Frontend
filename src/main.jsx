@@ -19,6 +19,9 @@ import ServerDetail from "./pages/dashboard/ServerDetail";
 import VulnerabilityDetail from "./pages/dashboard/VulnerabilityDetail";
 import Software from "./pages/dashboard/Software";
 
+//style
+import "./stylesheet/index.css";
+
 const router = createBrowserRouter([
   {
     // parent error page, fanger alle børn
