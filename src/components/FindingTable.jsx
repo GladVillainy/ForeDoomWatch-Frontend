@@ -1,6 +1,7 @@
 import Badge from "./ui/Badge";
 import { formatLabel, formatDate } from "../util/format";
 import { Link } from "react-router";
+
 import styles from "./FindingTable.module.css";
 
 function FindingTable({
@@ -10,7 +11,7 @@ function FindingTable({
   showSoftware = true,
 }) {
   return (
-    <div className={styles.wrapper}>
+    <div className={styles.tableWrapper}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -62,7 +63,6 @@ function FindingTable({
 
               <td>
                 <Link
-                  className={styles.cve}
                   to={
                     "/dashboard/vulnerabilities/" +
                     finding.cveId +
