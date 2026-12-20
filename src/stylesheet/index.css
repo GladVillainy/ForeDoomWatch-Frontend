@@ -1,0 +1,87 @@
+:root {
+  /* Accent  */
+  --accent: #e6a94f;
+  --accent-bg: #fdf3e1;
+  --accent-text: #9a6410;
+
+  /* Sidebar (navy) */
+  --navy: #051230;
+  --navy-active: #192541;
+  --navy-divider: #2a3857;
+  --nav-text: #b6bfc1;
+  --nav-text-active: #e8ecf1;
+
+  /* for bgs dashboard */
+  --bg: #F2F0EF;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --border-row: #f1f5f9;
+  --input-bg: #f1f5f9;
+
+  /* Text color accents */
+  --text-h: #0f172a;
+  --text-body: #334155;
+  --text-soft: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+/* For status*/
+  --critical-bg: #fee2e2;
+  --critical-border: #fecaca;
+  --critical: #b91c1c;
+  --high-bg: #ffedd5;
+  --high-border: #fed7aa;
+  --high: #c2410c;
+  --medium-bg: #fef9c3;
+  --medium-border: #fde68a;
+  --medium: #a16207;
+  --low-bg: #dcfce7;
+  --low-border: #bbf7d0;
+  --low: #166534;
+
+  /* Status baggrund, kant, tekst */
+  --open-bg: #fef2f2;
+  --open-border: #fecaca;
+  --open: #dc2626;
+  --progress-bg: #eff6ff;
+  --progress-border: #bfdbfe;
+  --progress: #2563eb;
+  --resolved-bg: #f0fdf4;
+  --resolved-border: #bbf7d0;
+  --resolved: #16a34a;
+
+  /* text font  and shape */
+  --font: "Inter", system-ui, sans-serif;
+  --radius-small: 8px;
+  --radius-badge: 6px;
+
+  /*box shape*/
+  --radius-squircle: 24px;
+  --corner: squircle;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-h);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  font: inherit;
+  color: inherit;
+  border: none;
+}
+
+
