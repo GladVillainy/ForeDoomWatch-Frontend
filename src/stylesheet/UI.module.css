@@ -11,7 +11,7 @@
   color: var(--nav-text-active);
   font-weight: 600;
 } .btnBase:hover {
-  outline: 2px solid var(--nav-text);
+  outline: 2px solid #F2F0EF;
 }
 
 .btnAmber {
@@ -33,4 +33,19 @@
   z-index: -1;
   transform: translateX(50%);
   pointer-events: none;
+}
+
+.error {
+  color: var(--open);
+  font-size: 14px;
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.link {
+  display: block;
+  text-align: center;
+  color: var(--accent-text);
+  font-size: 14px;
+  margin-top: 16px;
 }
