@@ -1,0 +1,26 @@
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btnBase {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--navy-divider);
+  color: var(--nav-text-active);
+  font-weight: 600;
+} .btnBase:hover {
+  outline: 2px solid var(--nav-text);
+}
+
+.btnAmber {
+  background-color: var(--accent);
+  composes: btnBase;
+
+}
+
+.boxShape {
+  border-radius: var(--radius-squircle);
+  corner-shape: var(--corner);
+}

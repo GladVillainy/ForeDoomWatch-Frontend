@@ -1,0 +1,190 @@
+.page {
+  background-color: var(--navy);
+  color: var(--nav-text-active);
+
+  /*page placements*/
+  padding-left: 80px;
+  padding-right: 80px;
+  position: relative;
+  overflow: hidden;
+  
+  min-height: 100vh; /*fills the whole site*/
+  z-index: 0; /*shield placement*/
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr; /*holds the title in postion*/
+  gap: 80px;
+  align-items: center;
+  padding-top: 80px;
+}
+
+.title {
+  color: var(--accent);
+  font-size: 48px;
+  line-height: 1.15;
+  max-width: 560px;
+  margin: 0 0 24px;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 560px;
+  margin: 0 0 28px;
+}
+
+/* White finding card next*/
+.card {
+  composes: boxShape from "./UI.module.css";
+  background-color: var(--card);
+  color: var(--text-body);
+  padding: 20px 24px;
+  box-shadow: 0 20px 40px #00000000;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cardTitle {
+  color: var(--text-h);
+  font-size: 16px;
+  margin: 0;
+}
+
+.sorted {
+  color: var(--text-faint);
+  font-size: 13px;
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-row);
+}
+
+.cve {
+  color: var(--text-h);
+  font-weight: 600;
+  margin: 0;
+}
+
+.software {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.badge {
+  justify-self: start; 
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-badge);
+  border: 1px solid;
+}
+
+.critical {
+  background-color: var(--critical-bg);
+  border-color: var(--critical-border);
+  color: var(--critical);
+}
+.high {
+  background-color: var(--high-bg);
+  border-color: var(--high-border);
+  color: var(--high);
+}
+.medium {
+  background-color: var(--medium-bg);
+  border-color: var(--medium-border);
+  color: var(--medium);
+}
+.open {
+  background-color: var(--open-bg);
+  border-color: var(--open-border);
+  color: var(--open);
+}
+.progress {
+  background-color: var(--progress-bg);
+  border-color: var(--progress-border);
+  color: var(--progress);
+}
+.resolved {
+  background-color: var(--resolved-bg);
+  border-color: var(--resolved-border);
+  color: var(--resolved);
+}
+
+.how {
+  padding-top: 140px;
+}
+
+.howTitle {
+  color: var(--nav-text-active);
+  font-size: 32px;
+  margin: 0 0 32px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* tre lige brede kolonner */
+  gap: 24px;
+}
+
+.step {
+  composes: boxShape from "./UI.module.css";
+  background-color: var(--navy-active);
+  border: 1px solid var(--navy-divider);
+  padding: 28px;
+}
+
+
+.number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e6a94f33; 
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stepTitle {
+  color: var(--nav-text-active);
+  font-size: 20px;
+  margin: 16px 0 12px;
+}
+
+.stepText {
+  color: var(--nav-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.shield {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  height: 100%;
+  transform: translateX(50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
