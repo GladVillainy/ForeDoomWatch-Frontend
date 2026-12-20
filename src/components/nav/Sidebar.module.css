@@ -85,12 +85,12 @@
 }
 
 .shield {
-  composes: shield from "../../stylesheet/UI.module.css";
+  position: absolute;
   top: 220px;
   left: 0;
   height: 50%;
   width: 250px;
-  transform: translateX(-50%); /* skubber halvdelen ud til venstre */
+  transform: translateX(-50%); 
   z-index: -1;
   pointer-events: none;
 }

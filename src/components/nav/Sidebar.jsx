@@ -99,6 +99,7 @@ function Sidebar() {
                 >
                   <img src="/square-pen.svg" alt="✎" />
                 </button>
+              </div>
                 {editingId === server.id && (
                   <HostFormEdit
                     initialValues={server}
@@ -106,7 +107,6 @@ function Sidebar() {
                     submitText={"Edit"}
                   />
                 )}
-              </div>
             </li>
           ))}
         </ul>
