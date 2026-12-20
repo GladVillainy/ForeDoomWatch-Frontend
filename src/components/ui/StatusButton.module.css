@@ -1,0 +1,17 @@
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.select {
+  composes: boxShape from "../../stylesheet/UI.module.css";
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  font-size: 14px;
+}
+
+.selct:hover {
+  border-color: var(--accent);
+}
