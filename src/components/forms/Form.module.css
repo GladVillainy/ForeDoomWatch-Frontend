@@ -1,0 +1,45 @@
+.wrapper {
+  margin: 8px 0 16px;
+}
+
+.title {
+  font-size: 14px;
+  color: inherit; 
+  margin: 0 0 10px;
+}
+
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.input {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background-color: var(--card);
+  color: var(--text-body);
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+}
+
+.submit {
+  composes: btnBase btnAmber from "../../stylesheet/UI.module.css";
+  padding: 8px 16px;
+  align-self: flex-start; 
+}

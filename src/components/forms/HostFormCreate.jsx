@@ -1,4 +1,5 @@
 import { useState } from "react";
+import styles from "./Form.module.css";
 
 function HostCreateForm({ onSubmit }) {
   const [hostname, setHostname] = useState("");
@@ -13,12 +14,13 @@ function HostCreateForm({ onSubmit }) {
   }
 
   return (
-    <div>
-      <h2>Tilføj server</h2>
-      <form onSubmit={handleSubmit}>
+    <div className={styles.wrapper}>
+      <h2 className={styles.title}>Tilføj server</h2>
+      <form onSubmit={handleSubmit} className={styles.form}>
         <label>
           Server name
           <input
+            className={styles.input}
             value={hostname}
             onChange={(event) => setHostname(event.target.value)}
           />
@@ -27,12 +29,15 @@ function HostCreateForm({ onSubmit }) {
         <label>
           Server description
           <input
+            className={styles.input}
             value={hostDescription}
             onChange={(event) => setHostDescription(event.target.value)}
           />
         </label>
 
-        <button type="submit">Tilføj</button>
+        <button type="submit" className={styles.input}>
+          Tilføj
+        </button>
       </form>
     </div>
   );
