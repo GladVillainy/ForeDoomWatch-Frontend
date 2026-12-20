@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import styles from "../../stylesheet/Header.module.css"
 
 /**
  * A simple function used for headers
@@ -7,9 +8,9 @@ import { Link } from "react-router";
 function Header() {
   return (
     <header>
-      <Link to="/">
+      <Link to="/"className={styles.logo}>
         <img src="/logo.png" alt="" />
-          <span>ForeDoomWatch</span>
+          <span className={styles.title}>ForeDoomWatch</span>
       </Link>
     </header>
   );

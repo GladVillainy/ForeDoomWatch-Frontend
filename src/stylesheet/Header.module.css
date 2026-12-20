@@ -1,0 +1,18 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--nav-text-active);
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+}
+
+.title {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.08em;
+  font-weight: bold;
+  font-size: 20px;
+}
