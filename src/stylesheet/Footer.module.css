@@ -4,11 +4,6 @@
   align-items: center;
   padding: 80px 0 32px;
   font-size: 15px;
-  color: var(--nav-text);
-}
-
-/* projektnavnet lidt kraftigere, for at skille sig ud */
-.name {
   color: var(--nav-text-active);
   font-weight: bold;
 }

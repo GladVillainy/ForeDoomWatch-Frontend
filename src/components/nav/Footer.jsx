@@ -6,7 +6,7 @@ import styles from "../../stylesheet/Footer.module.css"
 function Footer() {
   return (
     <footer className={styles.footer}>
-      <p className={styles.name}>ForeDoomWatch</p>
+      <p>ForeDoomWatch</p>
       <p>Eksamensprojekt · 3. semester · Datamatiker, EK</p>
     </footer>
   );
