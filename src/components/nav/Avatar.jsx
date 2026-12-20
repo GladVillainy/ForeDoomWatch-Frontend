@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import facade  from "../../util/apiFacade";
+import styles from "./Avatar.module.css";
 function Avatar() {
   const [status, setStatus] = useState(false);
   const navigate = useNavigate();
@@ -20,15 +21,15 @@ function Avatar() {
 
 return (
   <div
-    id="avatarWrapper"
+    className={styles.wrapper}
     onClick={() => setStatus(true)}
     onMouseLeave={() => setStatus(false)}
   >
-    <span>{initial()}</span>
+    <span className={styles.circle}>{initial()}</span>
     {status && (
-      <div>
+      <div className={styles.menu}>
         <Link to="/profil">Profil</Link>
-        <button onClick={handleLogout}>Log ud</button>
+        <button onClick={handleLogout} className={styles.menuItem}>Log ud</button>
       </div>
     )}
   </div>

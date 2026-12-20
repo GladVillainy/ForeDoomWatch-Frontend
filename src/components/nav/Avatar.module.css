@@ -1,0 +1,42 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* rund cirkel med forbogstav */
+.circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* menuen der dukker op under cirklen */
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 140px;
+  background-color: var(--card);
+  border-radius: var(--radius-small);
+  box-shadow: 0 8px 24px #00000040;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;  /* ligger over alt andet */
+} .menuItem {
+  padding: 8px 10px;
+  border-radius: var(--radius-badge);
+  color: var(--text-body);
+  text-align: left;
+  font-size: 14px;
+}
+.menuItem:hover {
+  background-color: var(--input-bg);
+}
