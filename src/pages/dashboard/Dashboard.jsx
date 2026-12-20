@@ -4,6 +4,9 @@ import facade from "../../util/apiFacade";
 import StatBox from "../../components/ui/StatBox";
 import { count } from "../../util/count";
 
+import styles from "./Dashboard.module.css";
+import ui from "../../stylesheet/UI.module.css"
+
 function Dashboard() {
   const [error, setError] = useState("");
   const boxes = [
@@ -25,9 +28,9 @@ function Dashboard() {
 
   return (
     <div>
-      <h1>Findings</h1>
-      <p>{error}</p>
-      <div className="statRow">
+      <h1 className={styles.title}>Findings</h1>
+      <p className={ui.error}>{error}</p>
+      <div className={styles.statRow}>
         {boxes.map((box) => (
           <StatBox
             key={box.title}
