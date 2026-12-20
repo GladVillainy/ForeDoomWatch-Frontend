@@ -1,11 +1,12 @@
 import { Outlet } from "react-router";
 import Sidebar from "../components/nav/Sidebar"
+import styles from "./DashboardLayout.module.css";
 
 function DashboardLayout(){
     return (
-        <div>
+        <div className={styles.layout} >
             <Sidebar/>
-            <main>
+            <main className={styles.main}>
                 <Outlet/>
             </main>
         </div>
