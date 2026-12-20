@@ -1,0 +1,96 @@
+.sidebar {
+  background-color: var(--navy);
+  color: var(--nav-text);
+  padding: 28px 14px;
+  top: 0; /*fills out site*/
+  height: 100vh;
+  z-index: 0;
+  overflow-y: auto;
+  position: sticky; /*does do the sidebar sticks to the side while scrolling.*/
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  color: var(--nav-text-active);
+  font-weight: 600;
+}
+.link:hover {
+  background-color: var(--navy-active);
+}
+
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--navy-divider);
+  margin-top: 12px;
+  padding: 16px 12px 8px;
+}
+
+.sectionTitle {
+  color: var(--nav-text);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* list of servers */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-small);
+}
+
+.item:hover {
+  background-color: var(--navy-active);
+}
+
+
+.itemLink {
+  flex: 1;
+  padding: 8px 12px;
+  color: var(--nav-text);
+}
+
+/* små ikonknapper +-*/
+.iconBtn {
+  padding: 4px;
+  opacity: 0.6;
+} .iconBtn:hover {
+  opacity: 1;
+}
+.iconBtn img {
+  width: 16px;
+  height: 16px;
+  filter: invert(1); /*lyser op, grundet de er mørke*/
+  display: block;
+}
+
+.shield {
+  composes: shield from "../../stylesheet/UI.module.css";
+  top: 220px;
+  left: 0;
+  height: 50%;
+  width: 250px;
+  transform: translateX(-50%); /* skubber halvdelen ud til venstre */
+  z-index: -1;
+  pointer-events: none;
+}

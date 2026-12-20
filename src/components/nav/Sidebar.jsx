@@ -5,6 +5,9 @@ import facade from "../../util/apiFacade";
 import HostCreateForm from "../forms/HostFormCreate";
 import HostFormEdit from "../forms/HostFormEdit";
 
+import ui from "../../stylesheet/UI.module.css";
+import styles from "./Sidebar.module.css";
+
 function Sidebar() {
   const [servers, setServer] = useState([]);
   const [error, setError] = useState("");
@@ -37,51 +40,73 @@ function Sidebar() {
   }
 
   function handleEdit(values) {
-  facade
-    .sendData("PUT", "hosts/" + editingId, values)
-    .then((data) => {
-      // replace old with new
-      setServer(servers.map((server) => (server.id === data.id ? data : server)));
-      // luk formularen
-      setEditingId(null);
-    })
-    .catch((err) => setError(err.message));
-}
+    facade
+      .sendData("PUT", "hosts/" + editingId, values)
+      .then((data) => {
+        // replace old with new
+        setServer(
+          servers.map((server) => (server.id === data.id ? data : server)),
+        );
+        // luk formularen
+        setEditingId(null);
+      })
+      .catch((err) => setError(err.message));
+  }
 
   return (
-    <aside>
-      <div>
-        <Avatar />
-      </div>
-      <p>{error}</p>
-      <nav>
-        <Link to="/dashboard">Findings</Link>
-        <h2>Servers</h2>
-        <button onClick={() => setShowCreate(!showCreate)}>
-          <img src="/plus.svg" alt="+"/>
-        </button>
+    <aside className={styles.sidebar}>
+        <img src="/shield.png" alt="" className={styles.shield} />
+      <Avatar />
+      <p className={ui.error}>{error}</p>
+
+      <nav className={styles.nav}>
+        <Link to="/dashboard" className={styles.link}>
+          Findings
+        </Link>
+        <div className={styles.sectionHead}>
+          <h2 className={styles.sectionTitle}>Servers</h2>
+
+          <button
+            className={styles.iconBtn}
+            onClick={() => setShowCreate(!showCreate)}
+          >
+            <img src="/plus.svg" alt="+" />
+          </button>
+        </div>
         {showCreate && <HostCreateForm onSubmit={handleCreate} />}
-        <ul>
+        <ul className={styles.list}>
           {servers.map((server) => (
             <li key={server.id}>
-              <Link to={"/dashboard/servers/" + server.id}>
-                {server.hostname}
-              </Link>
-              <button onClick={() => handleDelete(server.id)}>
-                <img src="/minus.svg" alt="-"/>
-              </button>
-              <button
-                onClick={() =>
-                  setEditingId(editingId === server.id ? null : server.id)}>
-                <img src="/square-pen.svg" alt="✎"/>
-              </button>
-              {editingId === server.id && (
-                <HostFormEdit
-                  initialValues={server}
-                  onSubmit={handleEdit}
-                  submitText={"Edit"}
-                />
-              )}
+              <div className={styles.item}>
+                <Link
+                  to={"/dashboard/servers/" + server.id}
+                  className={styles.itemLink}
+                >
+                  {server.hostname}
+                </Link>
+
+                <button
+                  className={styles.iconBtn}
+                  onClick={() => handleDelete(server.id)}
+                >
+                  <img src="/minus.svg" alt="-" />
+                </button>
+                <button
+                className={styles.iconBtn}
+                  onClick={() =>
+                    setEditingId(editingId === server.id ? null : server.id)
+                  }
+                >
+                  <img src="/square-pen.svg" alt="✎" />
+                </button>
+                {editingId === server.id && (
+                  <HostFormEdit
+                    initialValues={server}
+                    onSubmit={handleEdit}
+                    submitText={"Edit"}
+                  />
+                )}
+              </div>
             </li>
           ))}
         </ul>
