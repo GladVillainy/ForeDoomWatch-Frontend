@@ -1,0 +1,33 @@
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin: 4px 0 24px;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: flex-end;  
+  align-items: center;
+  margin: 24px 0 12px;
+}
+
+.sectionHead h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+
+.addBtn {
+  composes: btnBase from "../../stylesheet/UI.module.css";
+  padding: 6px 14px;
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.addBtn:hover {
+  outline: none;
+  background-color: var(--accent-bg);
+}
