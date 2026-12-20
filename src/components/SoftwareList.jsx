@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import facade from "../util/apiFacade";
-
+import ui from "../stylesheet/UI.module.css";
 function SoftwareList({ hostId }) {
 const [softwares, setSoftware] = useState([]);
 const [error, setError] = useState("");
@@ -14,7 +14,7 @@ const [error, setError] = useState("");
   }, [hostId]);
   return (
     <div>
-        <p>{error}</p>
+        <p className={ui.error}>{error}</p>
         <h2>Software</h2>
       <table>
         <thead>

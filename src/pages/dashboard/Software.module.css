@@ -1,0 +1,31 @@
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin: 4px 0 24px;
+}
+
+/* icons(+-) */
+.iconBtn {
+  composes: btnBase from "../../stylesheet/UI.module.css";
+  padding: 8px;
+  border: none;
+  opacity: 1;
+}
+.iconBtn img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.iconBtn:hover {
+  opacity: 0.5;
+  outline: 0;
+}

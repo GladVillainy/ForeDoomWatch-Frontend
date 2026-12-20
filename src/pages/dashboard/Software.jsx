@@ -4,6 +4,9 @@ import facade from "../../util/apiFacade";
 import FindingsPanel from "../../components/FindingPanel";
 import SoftwareFormEdit from "../../components/forms/SoftwareFormEdit";
 
+import styles from "./Software.module.css";
+import ui from "../../stylesheet/UI.module.css";
+
 function Software() {
   const { id } = useParams();
   const [software, setSoftware] = useState(null);
@@ -33,7 +36,7 @@ function Software() {
       .sendData("PUT", "software/" + id, values)
       .then((data) => {
         setSoftware(data);
-        setShowEdit(false)
+        setShowEdit(false);
         return facade.sendData("POST", "software/" + id + "/scan");
       })
       .then(() => setRefresh(refresh + 1))
@@ -42,12 +45,28 @@ function Software() {
 
   return (
     <div>
-      {error && <p>{error}</p>}
+      <p className={ui.error}>{error}</p>
       {software && (
         <div>
-          <button onClick={() => setShowEdit(!showEdit)}>
-            <img src="/square-pen.svg" alt="✎"/>
-          </button>
+          <div className={styles.titleRow}>
+            <h1 className={styles.title}>{software.softwareName}</h1>
+
+            <button
+              className={styles.iconBtn}
+              onClick={() => setShowEdit(!showEdit)}
+            >
+              <img src="/square-pen.svg" alt="Redigér" />
+            </button>
+            <button className={styles.iconBtn} onClick={() => handleDelete(id)}>
+              <img src="/minus.svg" alt="Fjern" />
+            </button>
+
+
+          </div>
+          <p className={styles.subtitle}>
+            Version {software.version} · {software.vendor}
+          </p>
+          
           {showEdit && (
             <SoftwareFormEdit
               initialValues={software}
@@ -55,12 +74,7 @@ function Software() {
               submitText="Save"
             />
           )}
-          <button onClick={() => handleDelete(id)}>
-            <png src="/minus.svg" alt="-"/>
-          </button>
-          <h1>{software.softwareName}</h1>
-          <p>{software.version}</p>
-          <p>{software.vendor}</p>
+
           <FindingsPanel key={refresh} softwareId={id} />
         </div>
       )}
