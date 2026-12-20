@@ -179,12 +179,7 @@
 }
 
 .shield {
-  position: absolute;
-  top: 30px;
-  right: 0;
-  height: 100%;
-  transform: translateX(50%);
-  z-index: -1;
-  pointer-events: none;
+  composes: shield from "./UI.module.css";
+
 }
 

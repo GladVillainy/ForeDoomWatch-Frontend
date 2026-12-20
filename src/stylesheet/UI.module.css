@@ -24,3 +24,13 @@
   border-radius: var(--radius-squircle);
   corner-shape: var(--corner);
 }
+
+.shield {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  height: 100%;
+  z-index: -1;
+  transform: translateX(50%);
+  pointer-events: none;
+}
