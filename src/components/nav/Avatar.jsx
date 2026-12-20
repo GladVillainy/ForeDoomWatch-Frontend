@@ -28,11 +28,11 @@ function Avatar() {
       <span className={styles.circle}>{initial()}</span>
       {status && (
         <div className={styles.menu}>
-          <Link to="/profil" className={styles.menuItem}>
-            Profil
+          <Link to="/profile" className={styles.menuItem}>
+            Profile
           </Link>
           <button onClick={handleLogout} className={styles.menuItem}>
-            Log ud
+            Log out
           </button>
         </div>
       )}

@@ -31,7 +31,7 @@ function Sidebar() {
   }
 
   function handleDelete(hostId) {
-    if (!window.confirm("Fjern server?")) return;
+    if (!window.confirm("Remove server?")) return;
     facade
       .sendData("DELETE", "hosts/" + hostId)
       .then(() => setServer(servers.filter((server) => server.id !== hostId)))

@@ -19,7 +19,7 @@ const [error, setError] = useState("");
       <table>
         <thead>
           <tr>
-            <th>Navn</th>
+            <th>Name</th>
             <th>Version</th>
             <th>Vendor</th>
           </tr>

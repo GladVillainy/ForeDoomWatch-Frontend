@@ -25,11 +25,11 @@ function Register() {
       })
       .catch((err) => {
         if (err.status === 409) {
-          setError("Der findes allerede en konto med denne email addresse.");
+          setError("An account with this email address already exists.");
         } else if (err.status === 400) {
-          setError("Tjek om dit password eller din email er udfyldt rigtigt.");
+          setError("Check that your password and email are filled in correctly.");
         } else {
-          setError("Kunne ikke oprette konto, prøv igen");
+          setError("Could not create account, please try again");
         }
       });
   };
@@ -98,13 +98,13 @@ function Register() {
               type="submit"
               className={`${ui.btnBase} ${ui.btnAmber} ${styles.submit}`}
             >
-              Opret konto
+              Sign up
             </button>
 
             <p className={styles.error}>{error}</p>
           </form>
 
-          <Link to="/login" className={styles.link}>Har du allerede en bruger? Log ind</Link>
+          <Link to="/login" className={styles.link}>Already have an account? Log in</Link>
         </div>
       </div>
       <Footer />

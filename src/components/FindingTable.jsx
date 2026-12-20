@@ -34,7 +34,7 @@ function FindingTable({
               className={styles.sortable}
               onClick={() => onSort("detectedAt")}
             >
-              FUNDET
+              DETECTED
             </th>
           </tr>
         </thead>

@@ -15,7 +15,7 @@ function HostCreateForm({ onSubmit }) {
 
   return (
     <div className={styles.wrapper}>
-      <h2 className={styles.title}>Tilføj server</h2>
+      <h2 className={styles.title}>Add server</h2>
       <form onSubmit={handleSubmit} className={styles.form}>
         <label>
           Server name
@@ -36,7 +36,7 @@ function HostCreateForm({ onSubmit }) {
         </label>
 
         <button type="submit" className={styles.input}>
-          Tilføj
+          Add
         </button>
       </form>
     </div>

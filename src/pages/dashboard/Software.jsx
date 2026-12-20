@@ -24,7 +24,7 @@ function Software() {
   }, [id]);
 
   function handleDelete(softwareId) {
-    if (!window.confirm("Fjern software?")) return;
+    if (!window.confirm("Remove software?")) return;
     facade
       .sendData("DELETE", "software/" + softwareId)
       .then(() => navigate("/dashboard"))
@@ -55,10 +55,10 @@ function Software() {
               className={styles.iconBtn}
               onClick={() => setShowEdit(!showEdit)}
             >
-              <img src="/square-pen.svg" alt="Redigér" />
+              <img src="/square-pen.svg" alt="Edit" />
             </button>
             <button className={styles.iconBtn} onClick={() => handleDelete(id)}>
-              <img src="/minus.svg" alt="Fjern" />
+              <img src="/minus.svg" alt="Remove" />
             </button>
 
 

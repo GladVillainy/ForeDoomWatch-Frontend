@@ -10,7 +10,7 @@ import ui from "../../stylesheet/UI.module.css"
 function Dashboard() {
   const [error, setError] = useState("");
   const boxes = [
-    { title: "Åbne findings", field: "status", value: "OPEN" },
+    { title: "Open findings", field: "status", value: "OPEN" },
     { title: "CRITICAL", field: "severity", value: "CRITICAL" },
     { title: "HIGH", field: "severity", value: "HIGH" },
   ];

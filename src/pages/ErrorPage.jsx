@@ -7,7 +7,7 @@ function ErrorPage(){
     var errormsg = ""
 
     if(isRouteErrorResponse(error) && error.status === 404){
-        errormsg = "Linket kan være ødelagt, eller så er siden flyttet."
+        errormsg = "The link may be broken, or the page has moved."
     }
 
     return(

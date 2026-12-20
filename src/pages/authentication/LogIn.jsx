@@ -21,9 +21,9 @@ function LogIn() {
       })
       .catch((err) => {
         if (err.status === 401) {
-          setError("Forkert email eller adgangskode");
+          setError("Wrong email or password");
         } else {
-          setError("Login fejlede, prøv igen");
+          setError("Login failed, please try again");
         }
       });
   };
@@ -46,7 +46,7 @@ function LogIn() {
       <div className={styles.center}>
         <div className={styles.card}>
         <h1 className={styles.title}>ForeDoomWatch</h1>
-        <p className={styles.subtitle}>Asset- & sårbarhedsstyring</p>
+        <p className={styles.subtitle}>Asset & vulnerability management</p>
 
         
           <form onSubmit={performLogin} className={styles.form}>
@@ -76,13 +76,13 @@ function LogIn() {
 
             <button type="submit"
              className={`${ui.btnBase} ${ui.btnAmber}`}>
-            Log ind</button>
+            Log in</button>
 
             <p className={ui.error}>{error}</p>
           </form>
        
 
-        <Link to="/register" className={ui.link}>Ny bruger? Opret en konto</Link>
+        <Link to="/register" className={ui.link}>New user? Create an account</Link>
         </div>
       </div>
       <Footer />

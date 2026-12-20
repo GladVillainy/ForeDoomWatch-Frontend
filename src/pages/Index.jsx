@@ -14,35 +14,33 @@ function FrontPage() {
             Log ind
           </Link>
           <Link to="/register" className={`${ui.btnBase} ${ui.btnAmber}`}>
-            Opret konto
+            Sign up
           </Link>
         </div>
       </nav>
 
       <section className={styles.hero}>
         <div>
-          <h1 className={styles.title}>
-            Du kan ikke beskytte det, du ikke kan se
-          </h1>
+          <h1 className={styles.title}>You can't protect what you can't see</h1>
           <p className={styles.lead}>
-            Tag ejerskab over dine maskiner. ForeDoomWatch finder de kendte
-            sårbarheder i din software og samler dem på ét sted, så du ved, hvad
-            der skal opdateres først.
+            Take ownership of your machines. ForeDoomWatch finds the known
+            vulnerabilities in your software and gathers them in one place, so
+            you know what to update first.
           </p>
           <div className={ui.buttons}>
             <Link to="/login" className={ui.btnBase}>
-              Login
+              Log in
             </Link>
             <Link to="/register" className={`${ui.btnBase} ${ui.btnAmber}`}>
-              Opret Konto
+              Sign up
             </Link>
           </div>
         </div>
 
         <div className={styles.card}>
           <div className={styles.cardHead}>
-            <h3 className={styles.cardTitle}>Åbne findings</h3>
-            <p className={styles.sorted}>↓ Sorteret efter CVE score</p>
+            <h3 className={styles.cardTitle}>Open findings</h3>
+            <p className={styles.sorted}>↓ Sort by CVE score</p>
           </div>
 
           <div className={styles.row}>
@@ -79,31 +77,30 @@ function FrontPage() {
       </section>
 
       <section className={styles.how}>
-        <h2 className={styles.howTitle}>Sådan virker det</h2>
+        <h2 className={styles.howTitle}>How it works</h2>
 
         <div className={styles.steps}>
-            <div className={styles.step}>  
+          <div className={styles.step}>
             <span className={styles.number}>1</span>
-            <h3 className={styles.stepTitle}>Registrér dine maskiner</h3>
+            <h3 className={styles.stepTitle}>Register your server</h3>
             <p className={styles.stepText}>
-              Opret en maskine og tilføj den software og version, der kører på
-              den.
+              Create a machine and add the software and version running on it.
             </p>
           </div>
-            <div className={styles.step}>  
+          <div className={styles.step}>
             <span className={styles.number}>2</span>
-            <h3 className={styles.stepTitle}>Scan mod NVD</h3>
+            <h3 className={styles.stepTitle}>Scan against NVD</h3>
             <p className={styles.stepText}>
-              Systemet slår hver software og version op i NVD og opretter en
-              finding for hver kendt CVE.
+              The system looks up each software and version in NVD and creates a
+              finding for every known CVE.
             </p>
           </div>
-            <div className={styles.step}>  
+          <div className={styles.step}>
             <span className={styles.number}>3</span>
-            <h3 className={styles.stepTitle}>Følg op på findings</h3>
+            <h3 className={styles.stepTitle}>Follow up on findings</h3>
             <p className={styles.stepText}>
-              Se alt på tværs af maskiner, sorteret efter severity, og skift
-              status fra Open til Resolved.
+              See everything across machines, sorted by severity, and change
+              status from Open to Resolved.
             </p>
           </div>
         </div>
