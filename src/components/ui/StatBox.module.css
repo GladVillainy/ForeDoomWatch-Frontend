@@ -1,0 +1,25 @@
+/* hvidt kort */
+.box {
+  composes: boxShape from "../../stylesheet/UI.module.css";
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  
+}
+
+.value {
+  color: var(--text-h);
+  font-size: 28px;
+  font-weight: bolder;
+}
+
