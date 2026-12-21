@@ -10,7 +10,7 @@ The user can then handle a vulnerability, for example by updating to a different
 
 ## Links
 
-- Live site: buades.online
+- Live site: https://foredoomwatch.buades.online/
 - Backend repository: https://github.com/GladVillainy/ForeDoomWatch
 - Portfolio: https://gladvillainy.github.io/Portfolio/
 
